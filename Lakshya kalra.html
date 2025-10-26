@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lakshya Kalra – Futuristic Investment Banking Resume</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter as a professional, modern font --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        /* Base Styles & Root Variables */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212; /* Deep Charcoal Gray for the entire page */
+            line-height: 1.5;
+            color: #E0E0E0; /* Soft white for general text */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        :root {
+            --resume-bg: #1A1A1A; /* Slightly lighter charcoal for the resume container */
+            --accent-green: #10B981; /* Vibrant Emerald Green accent */
+            --text-main: #FFFFFF; /* Pure white for primary text like headings */
+            --text-secondary: #A0A0A0; /* Mid-gray for secondary text like dates/locations */
+        }
+
+        /* Resume Container Styling */
+        .resume-container {
+            background-color: var(--resume-bg);
+            color: var(--text-main);
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.7); /* Stronger, deeper shadow */
+            border-radius: 10px; /* Slightly softer corners */
+            border: 1px solid rgba(16, 185, 129, 0.2); /* Subtle emerald border */
+            /* Futuristic digital grid pattern in emerald */
+            background-image: linear-gradient(0deg, transparent 98%, rgba(16, 185, 129, 0.07) 98%), 
+                              linear-gradient(90deg, transparent 98%, rgba(16, 185, 129, 0.07) 98%);
+            background-size: 25px 25px; /* Tighter grid */
+            max-width: 850px; /* Optimal width for A4 and digital readability */
+            margin: 32px auto; /* Centered with vertical spacing */
+            padding: 40px; /* Ample internal padding */
+        }
+
+        /* Main Name Header */
+        h1 {
+            font-size: 40px; /* Larger name */
+            font-weight: 800; /* Extra bold */
+            color: #FFFFFF;
+            text-shadow: 0 0 12px rgba(16, 185, 129, 0.6); /* More prominent emerald glow */
+            letter-spacing: 0.08em; /* Slightly wider spacing for impact */
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 15px;
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-main); /* Pure white (as requested) */
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-green); /* Emerald solid line */
+            margin-top: 30px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            letter-spacing: 0.04em;
+        }
+        .section-title svg {
+            margin-right: 12px;
+            color: var(--accent-green);
+            width: 22px;
+            height: 22px;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 24px; /* Vertical and horizontal spacing */
+            margin-bottom: 25px;
+        }
+        .contact-info a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease-in-out;
+        }
+        .contact-info a:hover {
+            color: #6EE7B7; /* Lighter emerald on hover */
+            text-decoration: underline;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .icon-small {
+            width: 16px;
+            height: 16px;
+            color: var(--accent-green);
+            stroke-width: 2;
+        }
+
+        /* Job Details */
+        .job-details {
+            margin-bottom: 20px;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline; /* Align titles with dates horizontally */
+            margin-bottom: 4px;
+        }
+        .job-title-company {
+            font-weight: 700;
+            color: #FFFFFF;
+            font-size: 16px;
+        }
+        .job-location-date {
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: right;
+            flex-shrink: 0; /* Prevent from shrinking on small screens */
+        }
+        ul.job-bullets {
+            list-style-type: disc;
+            margin-left: 28px; /* Consistent indent */
+            font-size: 15px;
+            color: #E0E0E0;
+            padding-top: 4px;
+        }
+        ul.job-bullets li {
+            margin-bottom: 6px;
+        }
+        ul.job-bullets li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Skills Block */
+        .skill-category-title {
+            font-weight: 700;
+            color: #FFFFFF; /* Pure White (Updated as requested) */
+            font-size: 15px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        .skill-list-items {
+            font-size: 14px;
+            color: #E0E0E0;
+            line-height: 1.6;
+        }
+        .skill-list-items strong {
+            color: #FFFFFF; /* Keywords in pure white for strong emphasis */
+            font-weight: 600;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 16px; /* Space for timeline dot */
+        }
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .education-degree {
+            font-weight: 700;
+            color: #FFFFFF;
+            font-size: 15px;
+        }
+        .education-institution-date {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .certifications-list {
+            list-style-type: none; /* No bullets for certifications */
+            padding-left: 0;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .certifications-list li {
+            margin-bottom: 5px;
+            color: #E0E0E0;
+        }
+        .certifications-list li strong {
+            color: var(--accent-green);
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .resume-container {
+                padding: 24px;
+                margin: 20px auto;
+            }
+            .main-grid {
+                grid-template-columns: 1fr; /* Stack columns on smaller screens */
+                gap: 24px;
+            }
+            h1 {
+                font-size: 32px;
+            }
+            .subtitle {
+                font-size: 13px;
+            }
+            .section-title {
+                font-size: 18px;
+                margin-top: 25px;
+                margin-bottom: 15px;
+            }
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .job-location-date {
+                text-align: left;
+                margin-top: 2px;
+            }
+        }
+
+        /* Print Specific Styles */
+        @media print {
+            body {
+                background-color: #FFFFFF; /* White background for printing */
+                color: #000000; /* Black text for printing */
+            }
+            .resume-container {
+                box-shadow: none;
+                border: none;
+                background-color: #FFFFFF;
+                background-image: none; /* No grid pattern for print */
+                color: #000000;
+                margin: 0;
+                padding: 0;
+                width: 210mm; /* A4 width */
+                min-height: 297mm; /* A4 height */
+                border-radius: 0;
+            }
+            h1 {
+                color: #000000;
+                text-shadow: none; /* No glow on print */
+            }
+            .subtitle, .text-secondary {
+                color: #333333;
+            }
+            .section-title {
+                color: #000000;
+                border-color: #000000; /* Black border for print */
+            }
+            .section-title svg {
+                color: #000000;
+            }
+            .job-title-company {
+                color: #000000;
+            }
+            ul.job-bullets, .skill-list-items, .certifications-list li {
+                color: #333333;
+            }
+            .skill-list-items strong {
+                color: #000000; /* Keywords in black */
+            }
+            .education-item::before {
+                background-color: #000000;
+                border: 1px solid #666666;
+            }
+            .contact-info a {
+                color: #000000;
+                text-decoration: underline;
+            }
+            .icon-small {
+                color: #000000;
+            }
+        }
+
+    </style>
+    <!-- Lucide Icons for a clean, modern look --><script>
+        // Icon SVG paths (simplified for brevity, full paths would be here)
+        const getIcon = (iconName) => {
+            const svgPaths = {
+                briefcase: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M8 7v3"/><path d="M16 7v3"/>',
+                graduationCap: '<path d="M22 10v7H2v-7"/><path d="m6 15 6-4 6 4"/><path d="M12 4 2 8l10 4 10-4z"/>',
+                cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1V4"/><path d="M15 1V4"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 15h3"/><path d="M1 9h3"/><path d="M1 15h3"/>',
+                mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+                phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.08 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+                mapPin: '<path d="M12 18.35A6 6 0 1 1 18 12c0 4-5 9-6 9s-6-5-6-9a6 6 0 0 1 6-6z"/><circle cx="12" cy="10" r="2"/>',
+                linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'
+            };
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">${svgPaths[iconName]}</svg>`;
+        };
+        // This script runs after the DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const iconsToInsert = [
+                { id: 'phone-icon', name: 'phone' },
+                { id: 'mail-icon', name: 'mail' },
+                { id: 'map-pin-icon', name: 'mapPin' },
+                { id: 'linkedin-icon', name: 'linkedin' },
+                { id: 'experience-icon', name: 'briefcase' },
+                { id: 'skills-icon', name: 'cpu' },
+                { id: 'education-icon', name: 'graduationCap' }
+            ];
+
+            iconsToInsert.forEach(item => {
+                const element = document.getElementById(item.id);
+                if (element) {
+                    element.innerHTML = getIcon(item.name) + element.innerHTML;
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div class="resume-container">
+
+        <!-- HEADER / CONTACT BLOCK --><header>
+            <h1>LAKSHYA KALRA</h1>
+            <p class="subtitle">INVESTMENT BANKING ANALYST | M&A | PRIVATE EQUITY | FUTURE-FOCUSED FINANCE & ANALYTICS</p>
+            
+            <div class="contact-info">
+                <span class="contact-item" id="phone-icon">+91 9509280290</span>
+                <span class="contact-item" id="mail-icon">lakshyakalra1998@gmail.com</span>
+                <span class="contact-item" id="map-pin-icon">Delhi, India (Global Mobility)</span>
+                <span class="contact-item" id="linkedin-icon"><a href="https://linkedin.com/in/lakshya-kalra" target="_blank" rel="noopener noreferrer">linkedin.com/in/lakshya-kalra</a></span>
+            </div>
+        </header>
+        
+        <!-- DUAL COLUMN CONTENT GRID --><div class="grid main-grid md:grid-cols-12 gap-x-10">
+
+            <!-- MAIN COLUMN (Experience) - 8/12 --><main class="md:col-span-8">
+                
+                <!-- PROFESSIONAL SUMMARY (Concise & Keyword-rich) --><section>
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p class="text-[15px] leading-relaxed text-[#E0E0E0]">
+                        Results-driven Investment Banking Analyst with cross-border experience in India and the UK, specializing in <strong>M&A</strong>, advanced <strong>Valuation</strong> (DCF, LBO, Comparables), and Private Equity due diligence. Expertise in <strong>Financial Modeling</strong>, <strong>Deal Execution</strong>, and capital raising. <strong>CFA Level I Candidate</strong> with a strong foundation in risk management and a legal background, poised to contribute to high-impact financial teams.
+                    </p>
+                </section>
+
+                <!-- PROFESSIONAL EXPERIENCE --><section>
+                    <h2 class="section-title" id="experience-icon">Professional Experience</h2>
+
+                    <!-- Role 1: Neogate Capital --><div class="job-details">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title-company">Investment Analyst</span>, Neogate Capital
+                            </div>
+                            <span class="job-location-date">London, UK | Oct 2024 – Present</span>
+                        </div>
+                        <ul class="job-bullets">
+                            <li>Led comprehensive <strong>Advanced Valuation</strong> (DCF, LBO, Comparables) and intensive <strong>Due Diligence</strong> processes for mid-market M&A and Private Equity transactions.</li>
+                            <li>Developed proprietary three-statement <strong>Financial Models</strong> and investor Pitch Books for mandates across Clean Tech and Financial Services, integrating ESG factors.</li>
+                            <li>Managed complex <strong>Cross-Border Deal Execution</strong> and coordination across UK, India, and UAE, demonstrating expertise in global transactional workflows.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 2: Arthmate Tech Pvt. Ltd --><div class="job-details">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title-company">Area Sales Manager (Fintech Division)</span>, Arthmate Tech Pvt. Ltd
+                            </div>
+                            <span class="job-location-date">Remote, India | May 2024 – Sep 2024</span>
+                        </div>
+                        <ul class="job-bullets">
+                            <li>Drove SME financing initiatives and process optimization, increasing loan origination efficiency by <strong>30%</strong>.</li>
+                            <li>Implemented analytics-based <strong>Credit-Risk Models</strong> to enhance data-driven fintech lending strategies, utilizing Python tools.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 3: J.P. Morgan Chase --><div class="job-details">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title-company">Investment Analyst</span>, J.P. Morgan Chase
+                            </div>
+                            <span class="job-location-date">Mumbai, India | Jun 2020 – Jan 2024</span>
+                        </div>
+                        <ul class="job-bullets">
+                            <li>Performed equity and alternative asset analysis for portfolios exceeding <strong>$500M AUM</strong>.</li>
+                            <li>Executed DCF and relative <strong>Valuation models</strong> for M&A and capital-raising mandates.</li>
+                            <li>Supported quantitative risk-adjusted portfolio optimization and derivative hedging strategies.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 4: Mansukh Securities & Finance Ltd --><div class="job-details">
+                        <div class="job-header">
+                            <div>
+                                <span class="job-title-company">Derivatives Analyst</span>, Mansukh Securities & Finance Ltd
+                            </div>
+                            <span class="job-location-date">Mumbai, India | Nov 2019 – Feb 2020</span>
+                        </div>
+                        <ul class="job-bullets">
+                            <li>Developed and back-tested quantitative derivative strategies, improving desk profitability by <strong>15%</strong>.</li>
+                            <li>Enhanced risk reporting frameworks to meet updated regulatory requirements.</li>
+                        </ul>
+                    </div>
+                </section>
+            </main>
+
+            <!-- SIDEBAR COLUMN (Skills, Education) - 4/12 --><aside class="md:col-span-4">
+                
+                <!-- SKILLS & CAPABILITIES (Data-Driven) --><section>
+                    <h2 class="section-title" id="skills-icon">Core Capabilities</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="skill-category-title">Financial Modeling & Valuation</div>
+                            <p class="skill-list-items"><strong>DCF</strong>, <strong>LBO</strong>, Comps, 3-Statement, Pitch Books, Investor Presentations, Risk Models, Stress Testing.</p>
+                        </div>
+                        <div>
+                            <div class="skill-category-title">Transaction & Deal Flow</div>
+                            <p class="skill-list-items"><strong>M&A</strong>, <strong>Private Equity</strong>, Capital Raising, <strong>Due Diligence</strong>, Deal Sourcing, Post-Merger Integration, ESG Integration.</p>
+                        </div>
+                        <div>
+                            <div class="skill-category-title">Technical Proficiency</div>
+                            <p class="skill-list-items">Excel (<strong>VBA</strong>), Power BI, <strong>Bloomberg Terminal</strong>, <strong>Python</strong> (Pandas, NumPy, Matplotlib), PowerPoint, SQL (basic).</p>
+                        </div>
+                        <div>
+                            <div class="skill-category-title">Global Markets & Strategy</div>
+                            <p class="skill-list-items">UK–India–UAE <strong>Cross-Border Investments</strong>, Market Research, Financial Analysis, Client Advisory, Wealth Management.</p>
+                        </div>
+                        <div>
+                            <div class="skill-category-title">Languages</div>
+                            <p class="skill-list-items">English (Fluent), Hindi (Native), Punjabi (Native).</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- EDUCATION & CERTIFICATIONS --><section>
+                    <h2 class="section-title" id="education-icon">Education & Certifications</h2>
+
+                    <div class="space-y-4">
+                        <!-- Education 1 --><div class="education-item">
+                            <p class="education-degree">Law Conversion Course (PGDL Equivalent)</p>
+                            <p class="education-institution-date">University of East London, 2024</p>
+                        </div>
+                        
+                        <!-- Education 2 --><div class="education-item">
+                            <p class="education-degree">Bachelor of Commerce (B.Com)</p>
+                            <p class="education-institution-date">University of Rajasthan, 2018</p>
+                        </div>
+
+                        <!-- Certifications --><div class="pt-2">
+                            <p class="education-degree">Key Certifications</p>
+                            <ul class="certifications-list">
+                                <li><strong>CFA Level I Candidate</strong> (In Progress)</li>
+                                <li><strong>Chartered Market Technician (CMT)</strong></li>
+                                <li><strong>FMVA</strong> (Financial Modeling & Valuation Analyst)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+        </div>
+
+    </div>
+</body>
+</html>

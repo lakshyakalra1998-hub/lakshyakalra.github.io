@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BluSmart Investment Banking Report – Lakshya (2025 Final Edition)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'navy': '#0B1F3A',
+                        'blue-accent': '#008CBA',
+                        'grey-text': '#555555',
+                        // Corporate colors for charts and tables
+                        'chart-navy': '#0B1F3A',
+                        'chart-blue-accent': '#008CBA',
+                        'chart-mid-blue': '#4A90E2', // Medium Blue for contrast
+                        'chart-light-grey': '#A9A9A9', // Light Grey for conservative/contrast
+                        'row-shade': '#F4F4F4', /* Alternating grey row shading */
+                    },
+                    fontFamily: {
+                        'garamond': ['Garamond', 'Palatino Linotype', 'serif'],
+                        'calibri': ['Calibri', 'Arial', 'sans-serif'],
+                        'lato': ['Lato', 'Helvetica Neue', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base page setup for A4-like print simulation */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Calibri', 'Arial', 'sans-serif';
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.15; /* 1.15 line spacing for body text */
+        }
+
+        /* Styling for the simulated page container */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 10mm 0;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 25mm 25mm; /* Balanced margins (25mm) */
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Force page breaks in print view */
+        .page-break {
+            break-after: page;
+        }
+
+        /* Custom Typography Rules */
+        .h1-heading {
+            font-family: 'Garamond', 'Palatino Linotype', 'serif';
+            font-size: 18pt; /* 18pt */
+            font-weight: bold;
+            color: #0B1F3A; /* navy */
+            margin-top: 2.5rem; /* Increased top margin for premium whitespace */
+            margin-bottom: 0.75rem; 
+            line-height: 1.2;
+            border-bottom: 2px solid #0B1F3A; /* Thin navy divider */
+            padding-bottom: 0.3rem;
+        }
+
+        .h2-subheading {
+            font-family: 'Garamond', 'Palatino Linotype', 'serif';
+            font-size: 13pt; /* 13pt */
+            font-style: italic;
+            color: black;
+            margin-top: 1.5rem; 
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .body-text {
+            font-family: 'Calibri', 'Arial', 'sans-serif';
+            font-size: 11pt; /* 11pt */
+            text-align: justify; /* Justified text */
+            margin-bottom: 1em;
+            color: #333;
+        }
+        
+        /* Table Styling */
+        .report-table {
+            border: 1px solid #0B1F3A; /* Thin navy border for the whole table */
+            margin-bottom: 1.5em;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .report-table-header {
+            background-color: #0B1F3A; /* Navy background */
+            color: white;
+            font-family: 'Lato', sans-serif;
+            font-size: 10pt;
+            padding: 8px 10px;
+            text-align: center; /* Aligned column headers */
+            border-bottom: 1px solid white; /* Separator for header */
+        }
+        .report-table-row {
+            display: grid;
+            padding: 8px 10px;
+            font-size: 10pt;
+            border-bottom: 1px solid #0B1F3A; /* Thin navy border between rows */
+        }
+        .report-table-row:nth-child(odd) {
+            background-color: white;
+        }
+        .report-table-row:nth-child(even) {
+            background-color: #F4F4F4; /* Alternating grey row shading */
+        }
+        .report-table-row > span {
+            text-align: left;
+            padding: 0;
+            margin: 0;
+        }
+        
+        /* Footer text styling */
+        .footer-text {
+            font-family: 'Lato', 'Helvetica Neue', 'sans-serif';
+            font-size: 9pt; /* 9pt */
+            color: #555555; /* grey */
+            display: flex;
+            align-items: center;
+        }
+
+        /* Footer positioning */
+        .page-footer {
+            position: absolute;
+            bottom: 15mm; 
+            left: 25mm;
+            right: 25mm;
+            border-top: 1px solid #ddd;
+            padding-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-number-section {
+            display: flex;
+            justify-content: flex-end;
+            text-align: right;
+        }
+
+        /* Logo Styling - Retained for padding, but image source removed */
+        .footer-logo {
+            height: 12px; /* Specified height */
+            margin-right: 8px;
+            vertical-align: middle;
+            background-color: transparent; /* Ensure no visible placeholder */
+            display: inline-block;
+            width: 12px;
+        }
+        .cover-logo-placeholder {
+            height: 45px; /* Adjust height for prominence on cover */
+            margin-bottom: 2rem;
+            width: 100%;
+            text-align: center;
+            line-height: 45px;
+            font-size: 24pt;
+            font-weight: bold;
+            color: #0B1F3A;
+            font-family: 'Garamond', serif;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Utility Functions for Charts (Pure JS/SVG) -->
+<script>
+    const TOTAL_PAGES = 8; 
+
+    // Utility functions for SVG drawing (Polar, Path)
+    function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
+        const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+        return {
+            x: centerX + (radius * Math.cos(angleInRadians)),
+            y: centerY + (radius * Math.sin(angleInRadians))
+        };
+    }
+
+    function getPath(x, y, radius, startAngle, endAngle) {
+        const start = polarToCartesian(x, y, radius, endAngle);
+        const end = polarToCartesian(x, y, radius, startAngle);
+        const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
+        return [
+            'M', start.x, start.y,
+            'A', radius, radius, 0, largeArcFlag, 0, end.x, end.y,
+            'L', x, y,
+            'Z'
+        ].join(' ');
+    }
+
+    // Chart 1: Pie Chart (Corporate blue/grey tones)
+    function generatePieChart() {
+        const data = [
+            { label: 'Green Equity Funds', percentage: 40, color: '#0B1F3A' }, // Navy
+            { label: 'Climate Bonds', percentage: 25, color: '#008CBA' },      // Blue Accent
+            { label: 'Strategic Partners', percentage: 20, color: '#4A90E2' }, // Mid Blue
+            { label: 'ESOP Pool', percentage: 15, color: '#A9A9A9' }          // Light Grey
+        ];
+
+        const centerX = 150;
+        const centerY = 150;
+        const radius = 100;
+        let startAngle = 0;
+        let svgContent = '';
+
+        data.forEach(slice => {
+            const endAngle = startAngle + (slice.percentage / 100) * 360;
+            const pathData = getPath(centerX, centerY, radius, startAngle, endAngle);
+            svgContent += `<path d="${pathData}" fill="${slice.color}" />`;
+            startAngle = endAngle;
+        });
+
+        const legend = data.map(slice => `
+            <div class="flex items-center space-x-2 body-text" style="font-size: 10pt; color: #555555;">
+                <span class="w-3 h-3 rounded-full" style="background-color: ${slice.color}; border: 1px solid #555555;"></span>
+                <span>${slice.label} (${slice.percentage}%)</span>
+            </div>
+        `).join('');
+
+        return `
+            <div class="flex flex-col lg:flex-row items-center justify-center space-y-4 lg:space-x-12 p-4">
+                <svg width="300" height="300" viewBox="0 0 300 300" class="shadow-md rounded-lg">
+                    <g transform="translate(0, 0)">${svgContent}</g>
+                </svg>
+                <div class="flex flex-col space-y-3 p-4 border border-gray-200 rounded-lg">${legend}</div>
+            </div>
+        `;
+    }
+
+    // Chart 2: Bar Chart (Corporate blue/grey tones)
+    function generateBarChart() {
+        const data = [
+            { year: 'FY24', value: 3000 },
+            { year: 'FY25', value: 4500 },
+            { year: 'FY26', value: 6000 },
+            { year: 'FY27', value: 7500 },
+            { year: 'FY28', value: 9000 },
+            { year: 'FY29', value: 10000 }
+        ];
+
+        const maxValue = 10000;
+        const barWidth = 30; 
+        const chartHeight = 250;
+        const chartWidth = 450;
+        const margin = 50;
+        const axisColor = '#555555';
+
+        const bars = data.map((d, i) => {
+            const barHeight = (d.value / maxValue) * chartHeight;
+            const x = margin + i * (barWidth + 30);
+            const y = chartHeight + margin - barHeight;
+            const colors = ['#0B1F3A', '#008CBA', '#4A90E2', '#0B1F3A', '#008CBA', '#4A90E2'];
+            const color = colors[i % colors.length]; 
+            return `
+                <rect x="${x}" y="${y}" width="${barWidth}" height="${barHeight}" fill="${color}" rx="3"/>
+                <text x="${x + barWidth / 2}" y="${y - 8}" text-anchor="middle" class="body-text font-semibold" style="font-size: 9pt; fill: #0B1F3A;">${(d.value / 1000).toFixed(0)}k</text>
+                <text x="${x + barWidth / 2}" y="${chartHeight + margin + 15}" text-anchor="middle" class="footer-text" style="fill: ${axisColor};">${d.year}</text>
+            `;
+        }).join('');
+
+        return `
+            <div class="p-4 border border-gray-200 rounded-lg">
+                <svg width="${chartWidth + margin * 2}" height="${chartHeight + margin * 2}" viewBox="0 0 ${chartWidth + margin * 2} ${chartHeight + margin * 2}">
+                    <!-- Y-Axis Line -->
+                    <line x1="${margin}" y1="${margin}" x2="${margin}" y2="${chartHeight + margin}" stroke="${axisColor}" stroke-width="1"/>
+                    <!-- X-Axis Line -->
+                    <line x1="${margin}" y1="${chartHeight + margin}" x2="${chartWidth + margin}" y2="${chartHeight + margin}" stroke="${axisColor}" stroke-width="1"/>
+                    <!-- Grid Lines & Labels -->
+                    <line x1="${margin}" y1="${margin}" x2="${chartWidth + margin}" y2="${margin}" stroke="#ddd" stroke-dasharray="3"/>
+                    <text x="${margin - 10}" y="${margin + 5}" text-anchor="end" class="footer-text" style="fill: ${axisColor};">10,000</text>
+                    
+                    <line x1="${margin}" y1="${chartHeight + margin - (5000 / maxValue) * chartHeight}" x2="${chartWidth + margin}" y2="${chartHeight + margin - (5000 / maxValue) * chartHeight}" stroke="#ddd" stroke-dasharray="3"/>
+                    <text x="${margin - 10}" y="${chartHeight + margin - (5000 / maxValue) * chartHeight + 5}" text-anchor="end" class="footer-text" style="fill: ${axisColor};">5,000</text>
+                    
+                    <!-- Bars -->
+                    ${bars}
+                </svg>
+                <p class="text-center footer-text pt-2 font-semibold text-navy">Fleet Growth Projection (Number of EVs)</p>
+            </div>
+        `;
+    }
+
+    // Chart 3: Line Chart (Corporate blue/grey tones, updated max value)
+    function generateLineChart() {
+        const data = [
+            // Optimistic case max at 3,800 Cr
+            { label: 'Optimistic Case', values: [2500, 2900, 3200, 3500, 3800, 3800] }, 
+            { label: 'Base Case', values: [2200, 2400, 2600, 2900, 3200, 3500] },
+            { label: 'Conservative Case', values: [1900, 2000, 2100, 2200, 2300, 2500] }
+        ];
+        const years = ['FY24', 'FY25', 'FY26', 'FY27', 'FY28', 'FY29'];
+        const colors = { 'Optimistic Case': '#0B1F3A', 'Base Case': '#008CBA', 'Conservative Case': '#A9A9A9' };
+        const maxValue = 4000; 
+        const chartHeight = 250;
+        const chartWidth = 450;
+        const margin = 50;
+        const stepX = chartWidth / (years.length - 1);
+        const stepY = chartHeight / maxValue; 
+
+        let paths = '';
+        let points = '';
+
+        Object.keys(colors).forEach((scenario) => {
+            const values = data.find(d => d.label === scenario).values;
+            let pathData = `M ${margin} ${chartHeight + margin - values[0] * stepY}`;
+
+            values.forEach((val, i) => {
+                const x = margin + i * stepX;
+                const y = chartHeight + margin - val * stepY;
+                pathData += ` L ${x} ${y}`;
+                points += `<circle cx="${x}" cy="${y}" r="4" fill="${colors[scenario]}" stroke="white" stroke-width="1.5"/>`;
+            });
+            paths += `<path d="${pathData}" fill="none" stroke="${colors[scenario]}" stroke-width="3"/>`;
+        });
+
+        const yAxisLabels = [0, 1000, 2000, 3000, 4000].map(val => `
+            <text x="${margin - 10}" y="${chartHeight + margin - val * stepY + 5}" text-anchor="end" class="footer-text" style="fill: #555;">₹${val} Cr</text>
+            <line x1="${margin}" y1="${chartHeight + margin - val * stepY}" x2="${chartWidth + margin}" y2="${chartHeight + margin - val * stepY}" stroke="#ddd" stroke-dasharray="3"/>
+        `).join('');
+
+        const xAxisLabels = years.map((year, i) => `
+            <text x="${margin + i * stepX}" y="${chartHeight + margin + 15}" text-anchor="middle" class="footer-text" style="fill: #555;">${year}</text>
+        `).join('');
+
+        const legend = Object.keys(colors).map(label => `
+            <div class="flex items-center space-x-2 body-text" style="font-size: 10pt; color: #555555;">
+                <span class="w-3 h-1" style="background-color: ${colors[label]}; border-radius: 1px;"></span>
+                <span>${label}</span>
+            </div>
+        `).join('');
+
+        return `
+            <div class="p-4 border border-gray-200 rounded-lg">
+                <div class="flex justify-start p-2 space-x-4">${legend}</div>
+                <svg width="${chartWidth + margin * 2}" height="${chartHeight + margin * 2}" viewBox="0 0 ${chartWidth + margin * 2} ${chartHeight + margin * 2}">
+                    <!-- Grid Lines & Y-Axis Labels -->
+                    ${yAxisLabels}
+                    <!-- X-Axis Line -->
+                    <line x1="${margin}" y1="${chartHeight + margin}" x2="${chartWidth + margin}" y2="${chartHeight + margin}" stroke="#555555" stroke-width="1"/>
+                    <!-- X-Axis Labels -->
+                    ${xAxisLabels}
+                    <!-- Paths -->
+                    ${paths}
+                    <!-- Points -->
+                    ${points}
+                </svg>
+                <p class="text-center footer-text pt-2 font-semibold text-navy">Valuation Recovery Scenarios (in ₹ Crore)</p>
+            </div>
+        `;
+    }
+
+    // Function to generate the footer HTML content (Logo removed)
+    function generateFooterContent(pageNumber) {
+        const TOTAL_PAGES = 8;
+        
+        return `
+            <div class="page-footer">
+                <div class="footer-text">
+                    <!-- Logo placeholder to maintain left alignment -->
+                    <div class="footer-logo"></div> 
+                    <span>Prepared by Lakshya | AI Investment Banking Analyst 2025 | Confidential Report.</span>
+                </div>
+                <div class="footer-text page-number-section">
+                    Page ${pageNumber} of ${TOTAL_PAGES}
+                </div>
+            </div>
+        `;
+    }
+</script>
+
+<!-- PAGE 1: Cover & Executive Summary -->
+<div class="page page-break">
+    <div class="h-full flex flex-col justify-between">
+        <!-- Cover Content Area -->
+        <div class="pt-16 flex flex-col items-center text-center">
+            <!-- Cover Logo Placeholder (Text only, clean) -->
+            <div class="mb-20 cover-logo-placeholder">
+                BLUSMART MOBILITY
+            </div>
+
+            <!-- Main Title Section -->
+            <div class="mt-20">
+                <h1 class="text-4xl font-bold text-navy mb-6 leading-tight" style="font-family: 'Garamond', serif;">AI-Driven Investment Banking Report</h1>
+                <h2 class="text-2xl font-normal text-navy mb-8" style="font-family: 'Garamond', serif;">BluSmart Mobility (CIRP 2025)</h2>
+
+                <div class="w-1/2 border-t-4 border-blue-accent mx-auto pt-6 mb-12">
+                    <p class="text-xl font-semibold text-grey-text tracking-wide uppercase" style="font-family: 'Lato', sans-serif;">
+                        Sustainable Mobility | Data-Driven Turnaround | Investor-Ready
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prepared By Section (Bottom) -->
+        <div class="pb-16 text-center">
+            <p class="text-lg text-grey-text mb-2" style="font-family: 'Calibri', sans-serif;">Prepared by Lakshya</p>
+            <p class="text-xl font-semibold text-navy" style="font-family: 'Garamond', serif;">AI Investment Banking Analyst 2025</p>
+        </div>
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(1);</script>
+</div>
+
+<!-- PAGE 2: Executive Summary & Company Profile -->
+<div class="page page-break">
+    <div class="content-wrapper">
+        <h1 class="h1-heading">Executive Summary</h1>
+
+        <p class="body-text">BluSmart, India's pioneering all-electric ride-hailing and mobility platform, is at the forefront of the transition to clean, shared, and intelligent transportation. Since its inception in 2019, the company has achieved rapid expansion across Delhi NCR and Bengaluru, establishing one of India's largest EV fleets and integrated charging networks.</p>
+
+        <p class="body-text">However, BluSmart's growth trajectory has encountered a significant challenge: capital intensity. The substantial upfront costs associated with vehicle procurement and infrastructure development, coupled with a highly competitive market, necessitate a comprehensive strategic restructuring and enhanced investor alignment.</p>
+
+        <p class="body-text">This report outlines an AI-powered investment resolution strategy designed to: Optimize BluSmart's capital structure. Accelerate profitability through intelligent operational efficiencies. Attract sustainable and impact-focused investors. By reengineering its financial foundation and leveraging advanced AI in fleet and energy management, BluSmart is strategically positioned to redefine urban mobility, delivering both economic resilience and environmental returns.</p>
+
+
+        <h1 class="h1-heading">Company Profile & Analysis</h1>
+        
+        <h2 class="h2-subheading">Goal: Establish a comprehensive business and operational baseline prior to valuation.</h2>
+        
+        <h2 class="h2-subheading">Company Overview</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Legal Name: Blu-Smart Mobility Private Limited</li>
+                <li>Also Known As: BluSmart</li>
+                <li>Headquarters: Gurugram, Haryana</li>
+                <li>Founders: Anmol Jaggi, Puneet Jaggi, Punit Goyal</li>
+                <li>Founded: 2019 (estimated)</li>
+                <li>Website: <a href="https://www.blu-smart.com" class="text-blue-accent hover:underline">https://www.blu-smart.com</a></li>
+            </ul>
+        </div>
+        <p class="body-text">Business Model: BluSmart operates a fully-electric ride-hailing and fleet-as-a-service platform, characterized by an owned EV fleet, salaried drivers, and in-house charging hubs. This model prioritizes sustainability, reliability, and zero-emission mobility for both urban commuters and corporate clientele.</p>
+        
+        <h2 class="h2-subheading">Funding & Investors</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Total Funding Raised: $486.3 million (across 13 rounds)</li>
+                <li>Major Investors: BP Ventures, Mayfield Fund, Green Frontier Capital, responsAbility Investments, Venture Catalysts, Inflection Point Ventures, Alteria Capital</li>
+                <li>Recent Rounds: May 2024 Series B: 2 billion, Jan 2024—Debt Financing: £ 200 million, 2023-2022: Multiple Series A & Debt rounds</li>
+                <li>Notable Backers: Sumant Sinha, Mahendra Singh Dhoni, Power Finance Corporation</li>
+                <li>Estimated Last Valuation: $300-$350 million (unofficial)</li>
+            </ul>
+        </div>
+        <p class="body-text italic text-grey-text">Analyst Note: BluSmart's capital structure reflects an aggressive asset scaling strategy supported by both strategic equity and debt financing, indicating both investor confidence and inherent operational leverage risk.</p>
+
+        <h2 class="h2-subheading">Operations Snapshot</h2>
+        <!-- Table simulation using divs for cleaner layout -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-3">
+                <span>Metric</span>
+                <span>Detail</span>
+                <span>Source</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Fleet Size</span>
+                <span>4,000-5,000 EVs (2024 est.)</span>
+                <span>ET/Linkedin</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Cities Operated In</span>
+                <span>Delhi NCR, Gurugram, Bengaluru</span>
+                <span>ET/LinkedIn</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Vehicles Used</span>
+                <span>Tata Tigor EV, MG ZS EV</span>
+                <span>Press Releases</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Business Model</span>
+                <span>Owned fleet, salaried drivers, in-house charging</span>
+                <span>BluSmart/ET</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Charging Infra</span>
+                <span>30+ BluSmart Charge stations (Jio-BP network)</span>
+                <span>BP Ventures</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Partnerships</span>
+                <span>BP Ventures, Tata Motors, Jio-BP</span>
+                <span>ET/Business Standard</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Revenue Streams</span>
+                <span>Ride-hailing + Corporate EV Services</span>
+                <span>BluSmart site /</span>
+            </div>
+        </div>
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(2);</script>
+</div>
+
+<!-- PAGE 3: CIRP, Market Trends, Root Cause, Assets, Lessons -->
+<div class="page page-break">
+    <div class="content-wrapper">
+        <h2 class="h2-subheading">CIRP Notice & Insolvency Details</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>CIRP Commencement Date: July 28, 2025</li>
+                <li>NCLT Bench: Ahmedabad Division Bench, Court I</li>
+                <li>Resolution Professional: NPV Insolvency Professionals Pvt Ltd</li>
+                <li>RP Director: Mr. Ritesh Prakash Adatiya</li>
+                <li>Impact: All board powers suspended; management transferred to RP</li>
+            </ul>
+        </div>
+        <h2 class="h2-subheading">News Snapshot:</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Oct 2025: BluSmart operations halted due to unpaid salaries.</li>
+                <li>Sep 2025: Efforts underway to recover 4,000+ leased EVs amidst CIRP.</li>
+                <li>Jul 2025: NCLT Ahmedabad admits insolvency petition following loan default.</li>
+            </ul>
+        </div>
+
+        <h2 class="h2-subheading">EV Ride-Hailing Market Trends</h2>
+        <p class="body-text">Ola Electric: Developing proprietary EV fleet and battery manufacturing capabilities. Yulu: Expanding micro-mobility segment through partnerships with Bajaj & Magna. Uber India: Collaborating with Tata Motors and BP Pulse for EV transition. Policy incentives are driving market growth, yet profitability remains constrained by high capital expenditure and charging infrastructure costs.</p>
+
+        <h2 class="h2-subheading">Root Cause Analysis</h2>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-3">
+                <span>Domain</span>
+                <span>Core Issue</span>
+                <span>Description / Impact</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Business</span>
+                <span>Aggressive expansion</span>
+                <span>Fleet growth outpaced unit economics</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Operations</span>
+                <span>High downtime & service costs</span>
+                <span>Maintenance burden eroded margins</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Finance</span>
+                <span>Heavy debt load</span>
+                <span>Cash-flow mismatch post-2023</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Market</span>
+                <span>Reduced subsidies + price wars</span>
+                <span>Policy shifts compressed returns</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Governance</span>
+                <span>Fund diversion allegations</span>
+                <span>Investor trust damaged under SEBI probe</span>
+            </div>
+        </div>
+
+        <h2 class="h2-subheading">Asset Snapshot</h2>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-3">
+                <span>Category</span>
+                <span>Key Assets</span>
+                <span>Notes</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Fleet</span>
+                <span>4,000 EVs (leased + owned)</span>
+                <span>Tata Tigor EV, MG ZS EV</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Charging Infra</span>
+                <span>30 + hubs (Delhi & Bengaluru)</span>
+                <span>BluSmart Charge / Jio-BP</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Brand</span>
+                <span>Urban EV identity</span>
+                <span>Corporate & sustainability equity</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Tech Platform</span>
+                <span>Ride-hailing app + fleet tracking</span>
+                <span>In-house data optimization</span>
+            </div>
+        </div>
+
+        <h2 class="h2-subheading">Key Lessons from BluSmart's Decline</h2>
+        <div class="body-text">
+            <ol class="list-decimal ml-5 body-text">
+                <li>Growth before profitability can be detrimental in capital-intensive industries.</li>
+                <li>Robust governance and transparency are paramount in managing debt and investor funds.</li>
+                <li>Operational efficiency and diversified revenue streams are crucial for resilience against policy shifts.</li>
+            </ol>
+        </div>
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(3);</script>
+</div>
+
+<!-- PAGE 4: Valuation, Recovery, and Chart 3 -->
+<div class="page page-break">
+    <div class="content-wrapper">
+        <h1 class="h1-heading">Valuation & Recovery Scenarios</h1>
+
+        <h2 class="h2-subheading">Valuation Summary</h2>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-2">
+                <span>Metric</span>
+                <span>Details</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Valuation Approach</span>
+                <span>DCF & Comparable Company Analysis</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>FY24 Revenue (Actual)</span>
+                <span>₹210 Crore</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Projected CAGR (FY24-FY29)</span>
+                <span>36%</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Target EBITDA Margin (FY29)</span>
+                <span>18%</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Discount Rate (WACC)</span>
+                <span>11.5%</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Terminal Growth Rate</span>
+                <span>3.5%</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Equity Value Range</span>
+                <span>₹2,200–₹2,500 Crore</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>EV / Revenue Multiple</span>
+                <span>6.5x–7.2x</span>
+            </div>
+        </div>
+
+        <p class="body-text italic text-grey-text">Insight: BluSmart's valuation range of ₹2,200-2,500 crore reflects both its technological advantage and sustainability positioning. Relative to EV mobility peers such as Ola Electric, Ather Energy, and Lithium Urban, BluSmart's growth potential appears underpriced, positioning this restructuring as a critical value-unlocking inflection point.</p>
+        
+        <h2 class="h2-subheading">Visual 3: Valuation Recovery Scenarios</h2>
+        <div class="flex justify-center my-8">
+            <script>document.write(generateLineChart());</script>
+        </div>
+
+
+        <h1 class="h1-heading">Restructuring & Investment Resolution Strategy</h1>
+        
+        <h2 class="h2-subheading">AI-Driven Turnaround & Sustainable Mobility Transformation</h2>
+
+        <h2 class="h2-subheading">Resolution Strategy</h2>
+
+        <h2 class="h2-subheading">Capital Restructuring—Fueling Smart Growth</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Convert 20-25% of short-term debt into long-term green bonds or sustainability-linked loans.</li>
+                <li>Secure a $25M equity infusion from ESG-focused venture capital and impact funds.</li>
+                <li>Implement ESOP 2.0 to retain key technical and operations talent.</li>
+                <li>Introduce asset-light leasing partnerships to mitigate capital expenditure.</li>
+            </ul>
+        </div>
+        <p class="body-text italic text-grey-text">Goal: Establish a capital stack optimized for sustainable scaling, characterized by reduced leverage, enhanced liquidity, and an extended operational runway.</p>
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(4);</script>
+</div>
+
+<!-- PAGE 5: Restructuring Strategy (cont.) and Chart 2 -->
+<div class="page page-break">
+    <div class="content-wrapper">
+        <h2 class="h2-subheading">Operational Excellence—Driven by AI</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>AI Fleet Optimization: Predictive algorithms are projected to reduce idle time and increase utilization by 15%.</li>
+                <li>Smart Charging Network: Machine learning will forecast demand peaks to optimize charger usage and efficiency.</li>
+                <li>Cost Rationalization: Centralized energy procurement and AI-driven route mapping are expected to reduce per-kilometer costs by 12%.</li>
+            </ul>
+        </div>
+        <p class="body-text italic text-grey-text">Outcome: AI transforms every vehicle, charger, and driver into a data node, significantly boosting margins and operational uptime.</p>
+
+        <h2 class="h2-subheading">Strategic Partnerships—Building the Ecosystem</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Energy Partners: Collaborate with Tata Power and Fortum India for co-development of charging infrastructure.</li>
+                <li>OEM Alliances: Partner with MG Motor and Mahindra Electric to co-finance EV procurement.</li>
+                <li>Impact Investors: Engage with IFC Green Ventures and Climate Catalyst for blended financing to support growth and sustainability initiatives.</li>
+            </ul>
+        </div>
+        <p class="body-text italic text-grey-text">Impact: Strategic partnerships are anticipated to generate network effects, driving scale more rapidly than capital deployment alone.</p>
+
+        <h2 class="h2-subheading">Governance & ESG Reinforcement</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Establish an AI & Sustainability Committee to ensure transparent decision-making.</li>
+                <li>Integrate ESG Key Performance Indicators (KPIs) into investor dashboards and board reviews.</li>
+                <li>Adopt an India Green Taxonomy-aligned disclosure framework to facilitate access to global capital markets.</li>
+            </ul>
+        </div>
+        <p class="body-text italic text-grey-text">Result: BluSmart is positioned to evolve into a model ESG company, combining clean technology with robust governance.</p>
+
+        <h2 class="h2-subheading">Visual 2: Fleet Growth Projection FY24–FY29</h2>
+        <div class="flex justify-center my-8">
+            <script>document.write(generateBarChart());</script>
+        </div>
+
+        <h2 class="h2-subheading">Projected Outcomes</h2>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-4">
+                <span>Parameter</span>
+                <span>Pre-Restructure (FY24)</span>
+                <span>Post-Restructure (FY29)</span>
+                <span>Change</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>Fleet Size</span>
+                <span>3,000 EVs</span>
+                <span>10,000+ EVs</span>
+                <span>↑ 3.3x</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>EBITDA Margin</span>
+                <span>-9%</span>
+                <span>+18%</span>
+                <span>+27 pts</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>Annual Revenue</span>
+                <span>₹210 Cr</span>
+                <span>₹1,000+ Cr</span>
+                <span>↑ 4.8x</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>Valuation Growth</span>
+                <span>₹2,200 Cr (current)</span>
+                <span>₹3,000+ Cr</span>
+                <span>+35%</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>Breakeven Year</span>
+                <span>N/A</span>
+                <span>FY27</span>
+                <span></span>
+            </div>
+        </div>
+        <p class="body-text font-bold text-center text-blue-accent my-4">BluSmart 2.0 = Data + Discipline + Decarbonization.</p>
+
+        <h1 class="h1-heading">Conclusion—Investing in the Future of Mobility</h1>
+        <p class="body-text">BluSmart is strategically positioned at the convergence of AI, clean energy, and mobility, representing a unique opportunity to drive both economic and environmental returns. This restructuring initiative is both financial and strategic, transforming BluSmart from a high-burn startup into a sustainable, investor-ready mobility platform engineered for resilience and scalability within India's evolving EV landscape. With the right investor partnerships and AI-led execution, BluSmart's forward trajectory embodies a fundamental principle: the future of mobility is not merely electric—it is intelligent.</p>
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(5);</script>
+</div>
+
+<!-- PAGE 6: Investor Memo -->
+<div class="page page-break">
+    <div class="content-wrapper">
+        <h1 class="h1-heading">Investor Memo</h1>
+        
+        <h2 class="h2-subheading">AI-Driven Restructuring for a Sustainable Mobility Future</h2>
+        <p class="body-text italic text-grey-text">(Prepared for Potential Investors & Strategic Partners)</p>
+
+        <h2 class="h2-subheading">1. Investment Overview</h2>
+        <p class="body-text">Company: BluSmart Mobility Pvt. Ltd. | Sector: Clean Mobility / EV Ride-Hailing | Founded: 2019 | Headquarters: Gurugram, India</p>
+        <p class="body-text">BluSmart stands as India's premier and largest all-electric ride-hailing platform, operating across Delhi NCR and Bengaluru with a 100% EV fleet integrated with proprietary charging infrastructure. The company's mission is to "decarbonize urban transport using data, AI, and electric mobility." With a fleet exceeding 3,000 EVs and over 350 charging points, BluSmart holds a distinctive position within India's rapidly expanding EV ecosystem.</p>
+
+        <h2 class="h2-subheading">2. Investment Rationale</h2>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-2">
+                <span>Key Pillar</span>
+                <span>Investor Insight</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Sustainability as a Moat</span>
+                <span>First-mover advantage in India's zero-emission ride-hailing category; strong alignment with ESG and SDG frameworks.</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>AI-Driven Efficiency</span>
+                <span>Predictive fleet analytics and charging optimization enhance asset utilization and reduce operational costs.</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Scalable Infrastructure</span>
+                <span>Hybrid model encompassing owned and leased fleet assets, complemented by co-developed charging infrastructure with partners like Tata Power and Fortum.</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Partnership Leverage</span>
+                <span>Strategic alliances facilitate rapid expansion without commensurate increases in capital expenditure.</span>
+            </div>
+            <div class="report-table-row grid grid-cols-2">
+                <span>Attractive Entry Valuation</span>
+                <span>Current equity valuation of ₹2,200-2,500 crore positions BluSmart favorably below the peer median.</span>
+            </div>
+        </div>
+        
+        <h2 class="h2-subheading">3. Restructuring & Capital Strategy</h2>
+        <p class="body-text">BluSmart's restructuring plan is centered on achieving long-term sustainability, fostering investor confidence, and driving AI-powered profitability.</p>
+        
+        <h2 class="h2-subheading">Visual 1: Funding Breakdown by Investor Type</h2>
+        <div class="flex justify-center my-8">
+            <script>document.write(generatePieChart());</script>
+        </div>
+        <h2 class="h2-subheading">Funding the Future—Green Capital for Clean Mobility.</h2>
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(6);</script>
+</div>
+
+<!-- PAGE 7: Investor Memo (cont.) -->
+<div class="page page-break">
+    <div class="content-wrapper">
+        <h2 class="h2-subheading">1. Capital Structure Optimization</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Convert 20-25% of short-term liabilities into long-term green bonds.</li>
+                <li>Raise $25M in fresh equity from climate and impact investors.</li>
+                <li>Adopt an asset-light leasing model for future EV procurement.</li>
+                <li>Introduce ESOP 2.0 for leadership and technology talent retention.</li>
+            </ul>
+        </div>
+
+        <h2 class="h2-subheading">2. Operational Realignment</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Deploy AI for optimized fleet routing, enhanced driver productivity, and improved energy efficiency.</li>
+                <li>Consolidate maintenance and charging operations to achieve a 12-15% improvement in cost efficiency.</li>
+                <li>Implement centralized energy procurement to stabilize input costs.</li>
+            </ul>
+        </div>
+
+        <h2 class="h2-subheading">3. ESG & Governance Reinforcement</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Establish an AI & Sustainability Committee to ensure transparent decision-making.</li>
+                <li>Disclose performance metrics aligned with India Green Taxonomy standards.</li>
+            </ul>
+        </div>
+
+        <h2 class="h2-subheading">4. Growth Outlook</h2>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-4">
+                <span>Metric</span>
+                <span>FY24 (Current)</span>
+                <span>FY29 (Projected)</span>
+                <span>Change</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>Fleet Size</span>
+                <span>3,000 EVs</span>
+                <span>10,000+ EVs</span>
+                <span>↑ 3.3x</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>Revenue</span>
+                <span>₹210 Cr</span>
+                <span>₹1,000+ Cr</span>
+                <span>↑ 4.8x</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>EBITDA Margin</span>
+                <span>-9%</span>
+                <span>+18%</span>
+                <span>+27 pts</span>
+            </div>
+            <div class="report-table-row grid grid-cols-4">
+                <span>Valuation</span>
+                <span>₹2,200 Cr</span>
+                <span>₹3,000+ Cr</span>
+                <span>+35%</span>
+            </div>
+        </div>
+        <p class="body-text italic text-grey-text">Insight: AI-driven cost reductions and improved utilization are projected to transform BluSmart from a loss-making mobility service into a profitable, sustainable infrastructure play within a 4-5 year horizon.</p>
+
+        <h2 class="h2-subheading">5. Strategic Edge—AI x EV x ESG</h2>
+        <p class="body-text">BluSmart's competitive advantage is firmly anchored in intelligent sustainability.</p>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-3">
+                <span>Pillar</span>
+                <span>AI Application</span>
+                <span>Impact</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Fleet Management</span>
+                <span>Predictive allocation</span>
+                <span>15% higher utilization</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Charging Operations</span>
+                <span>Demand prediction</span>
+                <span>20% reduced idle energy</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Route Efficiency</span>
+                <span>Dynamic routing</span>
+                <span>Lower energy per km</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>ESG Tracking</span>
+                <span>Real-time dashboards</span>
+                <span>Investor transparency</span>
+            </div>
+        </div>
+        <p class="body-text italic text-grey-text">AI converts operational complexity into enhanced investor confidence.</p>
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(7);</script>
+</div>
+
+<!-- PAGE 8: Investor Memo (cont.), Reflection, Disclaimer -->
+<div class="page">
+    <div class="content-wrapper">
+        <h2 class="h2-subheading">6. Exit & Return Potential</h2>
+        <!-- Table simulation using divs -->
+        <div class="report-table">
+            <div class="report-table-header grid grid-cols-3">
+                <span>Scenario</span>
+                <span>Implied EV (Cr)</span>
+                <span>IRR (5Y) Exit Route</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Base Case</span>
+                <span>₹2,500</span>
+                <span>18% Secondary / Strategic Sale</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Optimistic Case</span>
+                <span>₹3,200</span>
+                <span>25% IPO or SPAC Listing</span>
+            </div>
+            <div class="report-table-row grid grid-cols-3">
+                <span>Conservative Case</span>
+                <span>₹1,900</span>
+                <span>12% Strategic Buyout</span>
+            </div>
+        </div>
+
+        <h2 class="h2-subheading">7. The Ask</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>Target Raise: $25 Million (≈₹210 Crore)</li>
+                <li>Structure: 100% Equity</li>
+                <li>Use of Funds: Fleet and infrastructure expansion, AI productization for operations, Working capital buffer</li>
+                <li>Investor Profile Sought: Climate-focused funds, impact VCs, sovereign green capital, or mobility ecosystem investors.</li>
+            </ul>
+        </div>
+
+        <h2 class="h2-subheading">8. Conclusion—The Future Moves Electric</h2>
+        <p class="body-text">BluSmart is not merely an EV company; it represents India's blueprint for sustainable urban transport. The proposed restructuring transforms BluSmart from a capital-intensive startup into a resilient, AI-optimized mobility ecosystem built for scale and sustainability. With strong ESG alignment, proven technology, and a clear path to profitability, BluSmart offers investors a unique proposition: "Invest in BluSmart—where AI drives mobility, and sustainability drives value."</p>
+
+        <h1 class="h1-heading">Reflection</h1>
+        
+        <h2 class="h2-subheading">Lessons from BluSmart's Ride</h2>
+        <p class="body-text italic text-grey-text">"Not every electric revolution is silent - some fail loudly enough to teach."</p>
+
+        <h2 class="h2-subheading">1. Strategic Lessons from BluSmart's Setbacks</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>**Purpose Without Profit Is a Dead Battery:** BluSmart possessed a powerful mission, yet vision alone cannot sustain operational costs. A compelling cause must be underpinned by rigorous cash-flow discipline. Without capital efficiency, even the most environmentally conscious mission faces financial distress.</li>
+                <li>**Infrastructure Is Heavy - Partnerships Make It Light:** While owning charging infrastructure provided control, it simultaneously tethered BluSmart to substantial capital expenditures. A more strategic approach would involve advocating for infra co-ownership models, transforming fixed costs into shared ecosystem value.</li>
+                <li>**Data Without Direction Is Just Noise:** BluSmart amassed extensive operational data but lacked predictive decision frameworks. Effective strategy necessitates converting data into actionable direction, rather than merely presenting dashboards.</li>
+            </ul>
+        </div>
+        <h2 class="h2-subheading">2. How AI Could Have Supercharged the Turnaround</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>**Predictive Pulse:** AI could have modeled demand and cashflow scenarios, anticipating liquidity challenges well in advance of critical junctures.</li>
+                <li>**Smart Fleet Routing:** Machine learning algorithms can optimize vehicle allocation and significantly reduce idle energy time, leading to double-digit improvements in gross margins.</li>
+                <li>**Investor Confidence Engine:** An AI-powered ESG dashboard could provide real-time carbon savings data, offering investors measurable impact beyond aspirational intentions.</li>
+            </ul>
+        </div>
+        <p class="body-text italic text-grey-text">AI not only optimizes but also clarifies, transforming operational complexity into enhanced investor confidence.</p>
+
+        <h2 class="h2-subheading">3. If I Were the Investor or Advisor...</h2>
+        <div class="body-text">
+            <ul class="list-disc ml-5 body-text">
+                <li>**Go Lean, Not Green-Washed:** Prioritize restructuring for liquidity first, with sustainability as a subsequent objective. The latter can only thrive if the former is secured.</li>
+                <li>**Turn the Fleet into a Platform:** Monetize charging infrastructure, energy analytics, and route data. The objective should extend beyond merely selling rides to offering mobility intelligence.</li>
+                <li>**Rewrite the Narrative:** Investors are often influenced by compelling narratives before detailed financial analysis. I would rebrand BluSmart as India's Urban Sustainability Infrastructure Play, rather than positioning it as another EV cab startup.</li>
+            </ul>
+        </div>
+
+        <h2 class="h2-subheading">My Takeaway</h2>
+        <p class="body-text">BluSmart's trajectory underscores that innovation without iterative refinement can lead to rapid burnout. The EV revolution is not solely about early adoption; it is about sustained operational capability when capital is constrained and data insights are paramount. True sustainability encompasses not only clean energy but also a robust and clean strategic framework.</p>
+
+        <h1 class="h1-heading">Disclaimer</h1>
+        
+        <p class="body-text">This report has been prepared for academic and professional illustration purposes only. The financial and operational data herein are based on publicly available sources and internal estimates. This document does not constitute investment advice or solicitation.</p>
+        <p class="body-text text-right text-grey-text pt-4">© 2025 Lakshya | AI Investment Banking Analyst</p>
+
+    </div>
+    <!-- Direct Footer Call -->
+    <script>document.currentScript.parentElement.innerHTML += generateFooterContent(8);</script>
+</div>
+
+</body>
+</html>
+
+
